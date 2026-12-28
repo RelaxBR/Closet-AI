@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171614">
+  <meta name="description" content="CLOSET AI — tu clóset digital y estilista personal.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>CLOSET AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><div class="brand">CLOSET <span>AI</span></div><div class="eyebrow">YOUR PERSONAL WARDROBE</div></div>
+      <button class="icon-btn" id="installBtn" aria-label="Instalar aplicación" hidden>↓</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">TU ESTILO, ORGANIZADO</div>
+          <h1>Vístete mejor.<br><em>Sin complicarte.</em></h1>
+          <p>Construye tu clóset digital y descubre nuevas combinaciones con lo que ya tienes.</p>
+          <button class="btn btn-light" id="heroAdd">＋ Añadir primera prenda</button>
+        </div>
+        <div class="hero-mark">CA<span>✳</span></div>
+      </section>
+
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab active" data-view="wardrobe">Mi clóset</button>
+        <button class="tab" data-view="outfits">Outfits</button>
+        <button class="tab" data-view="favorites">Favoritos</button>
+      </nav>
+
+      <section id="wardrobeView" class="view">
+        <div class="section-head">
+          <div><div class="eyebrow">TU COLECCIÓN</div><h2>Mi clóset</h2></div>
+          <button class="btn btn-dark" id="addBtn">＋ Agregar</button>
+        </div>
+        <div class="stats">
+          <div><strong id="itemCount">0</strong><span>PRENDAS</span></div>
+          <div><strong id="categoryCount">0</strong><span>CATEGORÍAS</span></div>
+          <div><strong id="favoriteCount">0</strong><span>FAVORITOS</span></div>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Buscar en mi clóset…" aria-label="Buscar prendas">
+          <select id="categoryFilter" aria-label="Filtrar por categoría">
+            <option value="">Todas las categorías</option>
+            <option>Camisas</option><option>Playeras</option><option>Pantalones</option>
+            <option>Shorts</option><option>Sudaderas</option><option>Chamarras</option>
+            <option>Calzado</option><option>Accesorios</option>
+          </select>
+        </div>
+        <div id="wardrobeGrid" class="clothes-grid"></div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✳</div><h3>Tu clóset empieza aquí</h3>
+          <p>Agrega fotos de tus prendas para organizarlas y crear outfits.</p>
+          <button class="btn btn-light" id="emptyAdd">＋ Agregar prenda</button>
+        </div>
+      </section>
+
+      <section id="outfitsView" class="view" hidden>
+        <div class="section-head"><div><div class="eyebrow">COMBINACIONES</div><h2>Arma tu outfit</h2></div></div>
+        <div class="panel">
+          <label for="styleSelect">¿Qué estilo buscas?</label>
+          <select id="styleSelect">
+            <option>Smart Casual</option><option>Old Money</option><option>Urbano elegante</option>
+            <option>Formal</option><option>Casual</option><option>Minimalista</option>
+          </select>
+          <label for="occasionSelect">Ocasión</label>
+          <select id="occasionSelect">
+            <option>Diario</option><option>Trabajo</option><option>Salida</option><option>Evento</option>
+          </select>
+          <button class="btn btn-dark full" id="generateBtn">✳ Generar combinación</button>
+          <p class="hint">Las propuestas utilizan exclusivamente las prendas guardadas en tu clóset. Esta versión usa reglas locales; la conexión con un modelo de IA se integrará después.</p>
+        </div>
+        <div id="outfitResult" class="outfit-result"></div>
+      </section>
+
+      <section id="favoritesView" class="view" hidden>
+        <div class="section-head"><div><div class="eyebrow">TUS ELEGIDOS</div><h2>Favoritos</h2></div></div>
+        <div id="favoritesGrid" class="clothes-grid"></div>
+        <div id="favoritesEmpty" class="empty-state"><div class="empty-icon">♡</div><h3>Aún no tienes favoritos</h3><p>Marca con el corazón las prendas que más usas.</p></div>
+      </section>
+    </main>
+
+    <footer><span>CLOSET AI</span><span>HECHO PARA TU DÍA A DÍA</span></footer>
+  </div>
+
+  <dialog id="itemDialog">
+    <form id="itemForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">NUEVA PIEZA</div><h2>Agregar prenda</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <label class="upload-area" for="imageInput"><span class="upload-symbol">＋</span><strong id="uploadLabel">Sube una fotografía</strong><small>Usa la cámara o elige una imagen</small><img id="imagePreview" alt="Vista previa" hidden></label>
+      <input id="imageInput" type="file" accept="image/*" capture="environment" required>
+      <label for="itemName">Nombre</label><input id="itemName" maxlength="60" placeholder="Ej. Camisa blanca Oxford" required>
+      <label for="itemCategory">Categoría</label>
+      <select id="itemCategory" required>
+        <option value="">Seleccionar categoría</option><option>Camisas</option><option>Playeras</option>
+        <option>Pantalones</option><option>Shorts</option><option>Sudaderas</option>
+        <option>Chamarras</option><option>Calzado</option><option>Accesorios</option>
+      </select>
+      <label for="itemColor">Color principal (opcional)</label><input id="itemColor" maxlength="30" placeholder="Ej. Beige, negro, azul marino">
+      <label for="itemNotes">Notas (opcional)</label><textarea id="itemNotes" rows="2" maxlength="180" placeholder="Corte, material, ocasión…"></textarea>
+      <button class="btn btn-dark full" type="submit">Guardar en mi clóset</button>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog"><div id="detailContent"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

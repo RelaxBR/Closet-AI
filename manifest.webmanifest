@@ -1,0 +1,15 @@
+{
+  "name": "CLOSET AI — Tu clóset digital",
+  "short_name": "CLOSET AI",
+  "description": "Organiza tus prendas y crea combinaciones.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f0e9",
+  "theme_color": "#171614",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
