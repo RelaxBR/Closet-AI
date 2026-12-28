@@ -1,35 +1,28 @@
-# CLOSET AI — primera versión PWA
+# CLOSET AI — versión 2
 
-## Qué incluye
-- Interfaz adaptable a iPhone y escritorio.
-- Alta de prendas con cámara o galería.
-- Compresión de fotografías en el dispositivo.
-- Categorías, color, notas y búsqueda.
-- Almacenamiento local con IndexedDB.
-- Favoritos y eliminación de prendas.
-- Generador básico de combinaciones usando exclusivamente el inventario.
-- PWA con manifiesto y caché offline.
+Aplicación web progresiva (PWA) para organizar un clóset digital.
 
-## Limitaciones importantes
-Esta entrega NO incluye todavía un modelo de IA conectado. El generador actual selecciona prendas mediante reglas sencillas; no evalúa realmente armonía de color, ajuste o estilo. Tampoco elimina fondos ni identifica automáticamente las prendas. Para esas funciones se necesita integrar un servicio de visión/segmentación con backend y credenciales, que no deben ponerse dentro del código público del navegador.
+## Funciones incluidas
+- Diseño adaptable a móvil y escritorio.
+- Agregar prendas con fotografía desde cámara o galería.
+- Guardado local en IndexedDB del navegador.
+- Categorías, búsqueda, filtros y favoritos.
+- Vista de detalle, edición y eliminación de prendas.
+- Generador local de combinaciones a partir de las prendas guardadas.
+- Archivos de manifiesto, iconos y service worker para uso instalable/offline.
 
-Los datos se guardan en el navegador de este dispositivo. Borrar los datos del sitio puede borrar el clóset. No existe sincronización ni copia en la nube en esta versión.
+## Publicación en GitHub Pages
+Sube el contenido de esta carpeta a la raíz de la rama `main`, conservando la carpeta `icons/`.
+No subas únicamente el ZIP: GitHub Pages debe poder encontrar `index.html` en la raíz publicada.
 
-## Cómo probar
-La PWA requiere HTTPS o localhost para instalarse y utilizar el service worker. Puedes subir la carpeta completa a un hosting estático HTTPS (por ejemplo Netlify) y abrir la URL en Safari.
-
-En iPhone:
-1. Abre la URL publicada en Safari.
+## Instalar en iPhone
+1. Abre la dirección publicada de GitHub Pages en Safari.
 2. Pulsa Compartir.
-3. Selecciona “Añadir a pantalla de inicio”.
-4. Abre CLOSET AI desde el nuevo icono.
+3. Selecciona **Añadir a pantalla de inicio**.
+4. Confirma con **Añadir**.
 
-Para desarrollo local, sirve esta carpeta mediante un servidor HTTP local; abrir `index.html` como archivo no activa la instalación PWA.
+## Importante sobre los datos
+Las prendas y fotografías se guardan en el almacenamiento local del navegador/dispositivo. Esta versión no sincroniza datos entre dispositivos ni tiene cuentas de usuario. Si borras los datos del sitio o cambias de navegador/dispositivo, las prendas podrían no estar disponibles.
 
-## Estructura
-- `index.html`: interfaz.
-- `styles.css`: diseño.
-- `app.js`: almacenamiento y lógica.
-- `manifest.webmanifest`: configuración PWA.
-- `sw.js`: caché offline.
-- `icons/`: iconos de aplicación.
+## Estado de la IA
+El generador de outfits actual usa reglas y selección local; no llama a un servicio de inteligencia artificial. El reconocimiento automático de prendas y las recomendaciones con IA requieren integrar posteriormente un backend y un proveedor de IA, protegiendo las claves API en el servidor.
